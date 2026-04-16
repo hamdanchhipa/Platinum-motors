@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Platinum Motors — Karachi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0E0F11;
+  --bg2:#141619;
+  --bg3:#1A1D21;
+  --surface:#1F2227;
+  --border:#2A2D33;
+  --accent:#00C8B4;
+  --accent2:#009E8E;
+  --gold:#D4A843;
+  --text:#F0F2F5;
+  --text2:#9BA3AE;
+  --text3:#5C6370;
+  --green:#22C55E;
+  --red:#EF4444;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+
+/* TICKER */
+.ticker-outer{background:var(--accent);overflow:hidden;padding:9px 0}
+.ticker-track{display:flex;width:max-content;animation:tick 35s linear infinite}
+.tick-item{white-space:nowrap;padding:0 36px;font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--bg)}
+.tick-item b{opacity:.45;margin:0 8px}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:500;background:rgba(14,15,17,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-inner{max-width:1280px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:12px}
+.logo{margin-right:auto}
+.logo-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-.01em;color:var(--text);line-height:1}
+.logo-name em{color:var(--accent);font-style:normal}
+.logo-sub{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-top:3px;display:block}
+.rating-chip{display:flex;align-items:center;gap:6px;padding:6px 12px;background:var(--surface);border-radius:100px;border:1px solid var(--border);flex-shrink:0}
+.r-stars{color:var(--gold);font-size:11px;letter-spacing:1px}
+.r-score{font-size:13px;font-weight:700;color:var(--text)}
+.r-count{font-size:11px;color:var(--text3)}
+.nbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:8px;font-family:'Manrope',sans-serif;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;border:none;transition:all .2s;white-space:nowrap;flex-shrink:0}
+.nbtn-outline{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.nbtn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.nbtn-solid{background:var(--accent);color:var(--bg)}
+.nbtn-solid:hover{background:var(--accent2)}
+
+/* HERO */
+.hero{max-width:1280px;margin:0 auto;padding:60px 20px 70px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:calc(100svh - 100px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:22px}
+.eyebrow-dot{width:6px;height:6px;background:var(--accent);border-radius:50%;flex-shrink:0}
+h1{font-family:'Syne',sans-serif;font-size:clamp(34px,4vw,62px);font-weight:800;line-height:1.07;letter-spacing:-.03em;margin-bottom:20px}
+h1 em{color:var(--accent);font-style:normal}
+.hero-p{font-size:15px;color:var(--text2);line-height:1.78;max-width:420px;margin-bottom:36px;font-weight:400}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.hbtn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:10px;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;cursor:pointer;text-decoration:none;border:none;transition:all .25s;letter-spacing:.01em}
+.hbtn-primary{background:var(--accent);color:var(--bg)}
+.hbtn-primary:hover{background:var(--accent2);transform:translateY(-2px)}
+.hbtn-ghost{background:transparent;color:var(--text);border:1.5px solid var(--border)}
+.hbtn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.hstat{flex:1;padding:18px 20px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:4px}
+.hstat:last-child{border-right:none}
+.hstat-n{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--accent);line-height:1}
+.hstat-l{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);font-weight:600}
+.hero-img{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-img::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,200,180,.07),transparent 60%);z-index:1}
+.badge{position:absolute;bottom:18px;left:18px;z-index:2;background:rgba(14,15,17,.88);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.badge-icon{width:32px;height:32px;border-radius:8px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.badge-t{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text)}
+.badge-s{font-size:11px;color:var(--text3);margin-top:1px}
+
+/* SECTION HEADER */
+.sec{padding:80px 20px;max-width:1280px;margin:0 auto}
+.sec-lbl{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);font-weight:600;display:block;margin-bottom:10px}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-.025em;color:var(--text);line-height:1.1}
+.sec-title span{color:var(--text3);font-weight:400}
+.sec-hdr{margin-bottom:36px}
+
+/* FILTER */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px 16px;background:var(--surface);border-radius:12px;border:1px solid var(--border);margin-bottom:28px}
+.fbtns{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.fb{padding:7px 16px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);font-size:12px;font-family:'Manrope',sans-serif;font-weight:700;cursor:pointer;transition:all .18s;white-space:nowrap;letter-spacing:.02em}
+.fb:hover{color:var(--text);border-color:var(--text3)}
+.fb.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+.srch{position:relative;flex-shrink:0}
+.srch input{height:36px;padding:0 14px 0 34px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:13px;font-family:'Manrope',sans-serif;outline:none;width:200px;transition:border-color .2s}
+.srch input::placeholder{color:var(--text3)}
+.srch input:focus{border-color:var(--accent)}
+.srch-ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:15px;pointer-events:none}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{background:var(--surface);border-radius:14px;overflow:hidden;border:1px solid var(--border);cursor:pointer;transition:transform .28s,border-color .28s,box-shadow .28s}
+.card:hover{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 20px 60px rgba(0,200,180,.1)}
+.card.hidden{display:none}
+.card-img{position:relative;height:210px;overflow:hidden;background:var(--bg3)}
+.card-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.c-badge{position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-family:'Syne',sans-serif}
+.c-badge.available{background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.35);color:#22c55e}
+.c-badge.sold{background:rgba(239,68,68,.15);border:1px solid rgba(239,68,68,.35);color:#ef4444}
+.c-photos{position:absolute;bottom:10px;right:10px;display:flex;align-items:center;gap:4px;background:rgba(14,15,17,.78);backdrop-filter:blur(6px);border-radius:6px;padding:4px 8px;font-size:11px;font-weight:600;color:var(--text2);border:1px solid rgba(255,255,255,.07)}
+.card-body{padding:16px 18px 18px}
+.c-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.c-year{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+.c-pill{font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;background:var(--bg3);border:1px solid var(--border);border-radius:100px;color:var(--text3)}
+.c-name{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.02em;line-height:1.15;margin-bottom:3px}
+.c-variant{font-size:12px;color:var(--text3);font-weight:500;margin-bottom:14px}
+.c-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px;background:var(--bg2);border-radius:8px;border:1px solid var(--border);margin-bottom:14px}
+.c-spec{display:flex;flex-direction:column;gap:2px}
+.sp-lbl{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);font-weight:600}
+.sp-val{font-size:13px;font-weight:600;color:var(--text)}
+.c-foot{display:flex;align-items:center;justify-content:space-between;padding-top:14px;border-top:1px solid var(--border)}
+.c-price-lbl{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--text3);font-weight:600;margin-bottom:3px}
+.c-price{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:var(--text);letter-spacing:-.02em}
+.c-price small{font-size:12px;font-weight:500;color:var(--text3);font-family:'Manrope',sans-serif}
+.c-acts{display:flex;gap:7px}
+.cact{width:40px;height:40px;border-radius:8px;border:1px solid var(--border);background:var(--bg3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--text2)}
+.cact:hover{border-color:var(--accent);color:var(--accent);background:rgba(0,200,180,.08)}
+.cact.wa:hover{border-color:#22c55e;color:#22c55e;background:rgba(34,197,94,.08)}
+
+/* INFO BAND */
+.info-band{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:64px 20px}
+.info-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.info-box{padding:32px 36px;border-right:1px solid var(--border)}
+.info-box:last-child{border-right:none}
+.ib-num{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--accent);line-height:1;margin-bottom:8px}
+.ib-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);margin-bottom:8px}
+.ib-desc{font-size:13px;color:var(--text3);line-height:1.75}
+.ib-desc a{color:var(--accent);text-decoration:none}
+
+/* REVIEWS */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:36px}
+.rev-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px}
+.rev-stars{font-size:13px;letter-spacing:2px;color:var(--gold);margin-bottom:12px}
+.rev-q{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:8px;line-height:1.4}
+.rev-body{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:16px}
+.rev-author{font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.05em}
+.rev-date{font-size:11px;color:var(--text3);margin-top:3px}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:52px 20px 28px}
+.ft-inner{max-width:1280px;margin:0 auto}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;margin-bottom:40px}
+.ft-logo{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;color:var(--text);margin-bottom:4px}
+.ft-logo em{color:var(--accent);font-style:normal}
+.ft-sub{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-bottom:14px;display:block}
+.ft-desc{font-size:13px;color:var(--text3);line-height:1.8}
+.ft-hdr{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:14px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.ft-links a{font-size:13px;color:var(--text3);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--text)}
+.ft-bot{border-top:1px solid var(--border);padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.ft-copy{font-size:12px;color:var(--text3)}
+
+/* FLOAT */
+.float-wa{position:fixed;bottom:24px;right:24px;width:56px;height:56px;border-radius:50%;background:#25D366;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:400;box-shadow:0 8px 28px rgba(37,211,102,.35);transition:transform .2s}
+.float-wa:hover{transform:scale(1.1)}
+
+/* LIGHTBOX */
+.lb{display:none;position:fixed;inset:0;z-index:900;background:rgba(5,6,8,.97);flex-direction:column}
+.lb.open{display:flex}
+.lb-hdr{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--border);flex-shrink:0}
+.lb-info{min-width:0;flex:1}
+.lb-title{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-meta{font-size:11px;color:var(--text3);margin-top:2px}
+.lb-price{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--accent);white-space:nowrap}
+.lb-close{width:38px;height:38px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text2);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s}
+.lb-close:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.lb-body{display:flex;flex:1;overflow:hidden}
+.lb-stage{flex:1;display:flex;align-items:center;justify-content:center;position:relative;padding:16px}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:rgba(20,22,25,.8);color:var(--text2);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(8px)}
+.lb-arrow:hover{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.lb-arrow.p{left:12px}
+.lb-arrow.n{right:12px}
+.lb-panel{width:270px;background:var(--bg2);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
+.lb-thumbs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:12px;overflow-y:auto;flex:1}
+.lb-thumb{aspect-ratio:4/3;object-fit:cover;border-radius:6px;cursor:pointer;opacity:.4;border:2px solid transparent;transition:all .18s;display:block;width:100%}
+.lb-thumb:hover,.lb-thumb.on{opacity:1;border-color:var(--accent)}
+.lb-cnt{text-align:center;font-size:11px;color:var(--text3);padding:8px;flex-shrink:0;border-top:1px solid var(--border)}
+.lb-det{padding:14px;border-top:1px solid var(--border);flex-shrink:0}
+.lb-sg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.lb-si{display:flex;flex-direction:column;gap:2px}
+.lb-sk{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);font-weight:600}
+.lb-sv{font-size:12px;font-weight:700;color:var(--text)}
+.lb-ctas{display:flex;gap:8px}
+.lb-cta{flex:1;padding:10px;border-radius:8px;font-size:12px;font-family:'Manrope',sans-serif;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;border:none;transition:all .2s}
+.lb-call{border:1.5px solid var(--accent);background:transparent;color:var(--accent)}
+.lb-call:hover{background:var(--accent);color:var(--bg)}
+.lb-wa{background:#25D366;color:#fff}
+.lb-wa:hover{background:#1ebe5a}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero{grid-template-columns:1fr}
+  .hero-img{display:none}
+}
+@media(max-width:768px){
+  .info-inner{grid-template-columns:1fr}
+  .info-box{border-right:none;border-bottom:1px solid var(--border);padding:24px 20px}
+  .info-box:last-child{border-bottom:none}
+  .ft-top{grid-template-columns:1fr}
+  .ft-bot{flex-direction:column;text-align:center}
+}
+@media(max-width:640px){
+  .nav-inner{gap:8px;height:58px;padding:0 14px}
+  .rating-chip{display:none}
+  .logo-name{font-size:17px}
+  .logo-sub{display:none}
+  .nbtn{padding:8px 12px;font-size:12px}
+  h1{font-size:clamp(30px,8vw,42px)}
+  .hero{padding:36px 16px 50px;min-height:auto}
+  .hero-btns{gap:8px}
+  .hbtn{padding:11px 18px;font-size:13px}
+  .hstat-n{font-size:22px}
+  .hstat{padding:14px 16px}
+  .grid{grid-template-columns:1fr}
+  .filter-bar{flex-direction:column;align-items:stretch}
+  .srch{width:100%}
+  .srch input{width:100%}
+  .lb-panel{display:none}
+  .lb-hdr{flex-wrap:wrap;gap:6px}
+  .lb-price{font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker-outer">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-name"><em>Platinum</em> Motors</div>
+      <span class="logo-sub">Karachi · Est. 1990 · PECHS</span>
+    </div>
+    <div class="rating-chip">
+      <span class="r-stars">★★★★★</span>
+      <span class="r-score">4.9</span>
+      <span class="r-count">(31 reviews)</span>
+    </div>
+    <a href="tel:03102831367" class="nbtn nbtn-outline">
+      <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.3 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.21 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      Call
+    </a>
+    <a href="https://wa.me/923102831367?text=Hi%2C+I%27m+interested+in+a+car+at+Platinum+Motors" target="_blank" class="nbtn nbtn-solid">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a5.5 5.5 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+      WhatsApp
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:1280px;margin:0 auto;padding:60px 20px 70px">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;min-height:calc(100svh - 130px)" class="hero-grid">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Since 1990 · PECHS, Karachi</div>
+      <h1>Karachi's Oldest<br>&amp; Most <em>Trusted</em><br>Car Showroom</h1>
+      <p class="hero-p">Deals in New &amp; Used vehicles. Every car fully documented, genuine mileage — zero hidden surprises. We've been doing this since before you learned to drive.</p>
+      <div class="hero-btns">
+        <a href="#inventory" class="hbtn hbtn-primary">Browse Inventory →</a>
+        <a href="https://wa.me/923102831367?text=Hi" target="_blank" class="hbtn hbtn-ghost">💬 WhatsApp Us</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-n">35+</div><div class="hstat-l">Years Active</div></div>
+        <div class="hstat"><div class="hstat-n">4.9★</div><div class="hstat-l">Star Rating</div></div>
+        <div class="hstat"><div class="hstat-n">31</div><div class="hstat-l">Reviews</div></div>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?w=900&q=80" alt="Premium car showroom">
+      <div class="badge">
+        <div class="badge-icon">✓</div>
+        <div>
+          <div class="badge-t">All Cars Verified</div>
+          <div class="badge-s">Full inspection before every listing</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INVENTORY -->
+<div style="padding:0 20px 80px;max-width:1280px;margin:0 auto" id="inventory">
+  <div class="sec-hdr">
+    <span class="sec-lbl">Our Inventory</span>
+    <h2 class="sec-title">Available Cars <span>— Browse &amp; Inquire</span></h2>
+  </div>
+  <div class="filter-bar">
+    <div class="fbtns" id="fbtns">
+      <button class="fb on" data-f="all">All Cars</button>
+      <button class="fb" data-f="available">Available</button>
+      <button class="fb" data-f="sold">Sold</button>
+      <button class="fb" data-f="sedan">Sedans</button>
+      <button class="fb" data-f="suv">SUVs</button>
+      <button class="fb" data-f="hatchback">Hatchbacks</button>
+    </div>
+    <div class="srch">
+      <span class="srch-ic">⌕</span>
+      <input type="search" placeholder="Search by name or year…" id="srchInput">
+    </div>
+  </div>
+  <div class="grid" id="carsGrid"></div>
+</div>
+
+<!-- INFO BAND -->
+<div class="info-band">
+  <div class="info-inner">
+    <div class="info-box">
+      <div class="ib-num">35+</div>
+      <div class="ib-title">Years of Experience</div>
+      <div class="ib-desc">Serving Karachi since 1990 from PECHS. Three decades of trust, thousands of satisfied customers, zero compromises on honesty.</div>
+    </div>
+    <div class="info-box">
+      <div class="ib-num">📍</div>
+      <div class="ib-title">Visit Our Showroom</div>
+      <div class="ib-desc">T-111, Khalid Bin Walid Road<br>P.E.C.H.S., Karachi 75400<br><br><a href="https://maps.google.com/?q=Platinum+Motors+Khalid+Bin+Walid+Road+Karachi" target="_blank">Get Directions →</a></div>
+    </div>
+    <div class="info-box">
+      <div class="ib-num">📞</div>
+      <div class="ib-title">Get In Touch</div>
+      <div class="ib-desc">Call: <a href="tel:03102831367">0310 283 1367</a><br>WhatsApp: <a href="https://wa.me/923102831367" target="_blank">Chat Now →</a><br><br>Open Mon–Thu &amp; Sat–Sun: 10am – 8:30pm</div>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEWS -->
+<div style="padding:80px 20px;max-width:1280px;margin:0 auto">
+  <div class="sec-hdr">
+    <span class="sec-lbl">Customer Reviews</span>
+    <h2 class="sec-title">What People <span>Are Saying</span></h2>
+  </div>
+  <div class="rev-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-q">"Oldest and finest showroom in Karachi"</div>
+      <div class="rev-body">Deals in both new and used vehicles. Extremely honest about each car's history. Will definitely be back for my next purchase.</div>
+      <div class="rev-author">Ali Hassan</div>
+      <div class="rev-date">2 months ago · Google Review</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-q">"Polite, helpful and zero pressure"</div>
+      <div class="rev-body">I recently visited and had an amazing experience. The staff guided me properly and answered every question I had without any pressure tactics.</div>
+      <div class="rev-author">Sana Mirza</div>
+      <div class="rev-date">3 months ago · Google Review</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-q">"Zero issues after 6 months of ownership"</div>
+      <div class="rev-body">Bought my Honda Civic here. Full documentation, genuine mileage — exactly as described. These guys are the real deal in a market full of scammers.</div>
+      <div class="rev-author">Usman Farooq</div>
+      <div class="rev-date">5 months ago · Google Review</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★☆</div>
+      <div class="rev-q">"Transparent pricing, no hidden charges"</div>
+      <div class="rev-body">Very professional team. They were upfront about everything — paperwork, condition, history. A breath of fresh air compared to other showrooms.</div>
+      <div class="rev-author">Fatima Noor</div>
+      <div class="rev-date">1 month ago · Google Review</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-inner">
+    <div class="ft-top">
+      <div>
+        <div class="ft-logo"><em>Platinum</em> Motors</div>
+        <span class="ft-sub">Karachi · Est. 1990 · PECHS</span>
+        <div class="ft-desc">Karachi's oldest and most trusted car showroom. New and used vehicles — fully documented, genuine mileage, no hidden surprises.</div>
+      </div>
+      <div>
+        <div class="ft-hdr">Quick Links</div>
+        <ul class="ft-links">
+          <li><a href="#inventory">Browse Inventory</a></li>
+          <li><a href="tel:03102831367">Call: 0310 283 1367</a></li>
+          <li><a href="https://wa.me/923102831367" target="_blank">WhatsApp</a></li>
+          <li><a href="https://maps.google.com/?q=Platinum+Motors+Karachi" target="_blank">Get Directions</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-hdr">Find Us</div>
+        <ul class="ft-links">
+          <li><a href="#">T-111, Khalid Bin Walid Road</a></li>
+          <li><a href="#">P.E.C.H.S., Karachi 75400</a></li>
+          <li><a href="#">Mon–Thu, Sat–Sun: 10am–8:30pm</a></li>
+          <li><a href="#">Friday: Closes at 8:30am</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <div class="ft-copy">© 2025 Platinum Motors. All rights reserved.</div>
+      <div class="ft-copy">4.9 ★ · 31 Google Reviews · Est. 1990</div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT WA -->
+<a href="https://wa.me/923102831367?text=Hi%2C+I%27m+interested+in+a+car+at+Platinum+Motors" target="_blank" class="float-wa" title="Chat on WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <div class="lb-hdr">
+    <div class="lb-info">
+      <div class="lb-title" id="lbTitle"></div>
+      <div class="lb-meta" id="lbMeta"></div>
+    </div>
+    <div class="lb-price" id="lbPrice"></div>
+    <button class="lb-close" onclick="lbClose()">✕</button>
+  </div>
+  <div class="lb-body">
+    <div class="lb-stage">
+      <button class="lb-arrow p" onclick="lbStep(-1)">‹</button>
+      <img id="lbImg" src="" alt="">
+      <button class="lb-arrow n" onclick="lbStep(1)">›</button>
+    </div>
+    <div class="lb-panel">
+      <div class="lb-thumbs" id="lbThumbs"></div>
+      <div class="lb-cnt" id="lbCnt"></div>
+      <div class="lb-det">
+        <div class="lb-sg" id="lbSpecs"></div>
+        <div class="lb-ctas">
+          <a href="tel:03102831367" class="lb-cta lb-call">📞 Call</a>
+          <a id="lbWa" href="#" target="_blank" class="lb-cta lb-wa">💬 WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CAR DATA ──
+const CARS = [
+  {
+    id:1, name:'Honda Civic', variant:'Oriel 1.5T CVT', year:2022, type:'sedan', status:'available',
+    price:'PKR 85 Lac', mileage:'28,000 km', fuel:'Petrol', color:'Lunar Silver', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900&q=80',
+      'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=80',
+      'https://images.unsplash.com/photo-1606016159991-dfe4f2746ad5?w=900&q=80',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80',
+      'https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?w=900&q=80',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=80'
+    ]
+  },
+  {
+    id:2, name:'Toyota Corolla', variant:'Altis Grande X CVT-i', year:2021, type:'sedan', status:'available',
+    price:'PKR 62 Lac', mileage:'41,000 km', fuel:'Petrol', color:'Graphite Grey', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1616455579100-2ceaa4ec2d50?w=900&q=80',
+      'https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=900&q=80',
+      'https://images.unsplash.com/photo-1580274455191-1c62238fa333?w=900&q=80',
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&q=80',
+      'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80',
+      'https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=80'
+    ]
+  },
+  {
+    id:3, name:'Toyota Fortuner', variant:'Sigma 4 — 2.8D 4x4 AT', year:2020, type:'suv', status:'available',
+    price:'PKR 1.35 Crore', mileage:'55,000 km', fuel:'Diesel', color:'Super White', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=80',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=80',
+      'https://images.unsplash.com/photo-1551830820-330a71b99659?w=900&q=80',
+      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=900&q=80',
+      'https://images.unsplash.com/photo-1571987502227-9231b837d92a?w=900&q=80',
+      'https://images.unsplash.com/photo-1581210220741-a27d21ef46da?w=900&q=80'
+    ]
+  },
+  {
+    id:4, name:'Suzuki Swift', variant:'GLX 1.2 CVT', year:2023, type:'hatchback', status:'available',
+    price:'PKR 38 Lac', mileage:'12,000 km', fuel:'Petrol', color:'Burning Red', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&q=80',
+      'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=900&q=80',
+      'https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=900&q=80',
+      'https://images.unsplash.com/photo-1563720223185-11003d516935?w=900&q=80',
+      'https://images.unsplash.com/photo-1611016186353-9af58c69a533?w=900&q=80',
+      'https://images.unsplash.com/photo-1617469767054-1b100ec5c6ee?w=900&q=80'
+    ]
+  },
+  {
+    id:5, name:'Honda City', variant:'Aspire 1.5 i-VTEC CVT', year:2022, type:'sedan', status:'available',
+    price:'PKR 52 Lac', mileage:'33,000 km', fuel:'Petrol', color:'Taffeta White', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=900&q=80',
+      'https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900&q=80',
+      'https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=80',
+      'https://images.unsplash.com/photo-1617531653332-bd46c16f4d68?w=900&q=80',
+      'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=900&q=80',
+      'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=80'
+    ]
+  },
+  {
+    id:6, name:'Toyota Land Cruiser', variant:'GX-R V8 4.5D', year:2019, type:'suv', status:'sold',
+    price:'PKR 1.85 Crore', mileage:'78,000 km', fuel:'Diesel', color:'Pearl White', transmission:'Automatic',
+    images:[
+      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=80',
+      'https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=900&q=80',
+      'https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=80',
+      'https://images.unsplash.com/photo-1466193240032-7da8b0803e53?w=900&q=80',
+      'https://images.unsplash.com/photo-1571987502227-9231b837d92a?w=900&q=80',
+      'https://images.unsplash.com/photo-1551830820-330a71b99659?w=900&q=80'
+    ]
+  }
+];
+
+// TICKER
+(()=>{
+  const tpl = CARS.map(c=>`<div class="tick-item">${c.year} ${c.name} — ${c.variant}<b>·</b>${c.price}</div>`).join('');
+  document.getElementById('tickerTrack').innerHTML = tpl+tpl;
+})();
+
+// RENDER CARDS
+const WA_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`;
+const PHONE_SVG = `<svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.3 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012.21 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>`;
+
+function renderCards(data){
+  const g = document.getElementById('carsGrid');
+  g.innerHTML = '';
+  if(!data.length){ g.innerHTML='<p style="color:var(--text3);padding:40px 0;grid-column:1/-1;font-size:15px">No cars match your search.</p>'; return; }
+  data.forEach(car=>{
+    const el = document.createElement('div');
+    el.className = 'card';
+    el.dataset.type = car.type;
+    el.dataset.status = car.status;
+    el.dataset.q = (car.name+' '+car.variant+' '+car.year).toLowerCase();
+    el.innerHTML = `
+      <div class="card-img">
+        <img src="${car.images[0]}" alt="${car.name}" loading="lazy">
+        <span class="c-badge ${car.status}">${car.status==='available'?'● Available':'✕ Sold'}</span>
+        <div class="c-photos">📷 ${car.images.length} Photos</div>
+      </div>
+      <div class="card-body">
+        <div class="c-top">
+          <span class="c-year">${car.year}</span>
+          <span class="c-pill">${car.type}</span>
+        </div>
+        <div class="c-name">${car.name}</div>
+        <div class="c-variant">${car.variant}</div>
+        <div class="c-specs">
+          <div class="c-spec"><span class="sp-lbl">Fuel Type</span><span class="sp-val">${car.fuel}</span></div>
+          <div class="c-spec"><span class="sp-lbl">Mileage</span><span class="sp-val">${car.mileage}</span></div>
+          <div class="c-spec"><span class="sp-lbl">Gearbox</span><span class="sp-val">${car.transmission}</span></div>
+          <div class="c-spec"><span class="sp-lbl">Colour</span><span class="sp-val">${car.color}</span></div>
+        </div>
+        <div class="c-foot">
+          <div>
+            <div class="c-price-lbl">Asking Price</div>
+            <div class="c-price">${car.price}</div>
+          </div>
+          <div class="c-acts">
+            <a href="tel:03102831367" class="cact" title="Call" onclick="event.stopPropagation()">${PHONE_SVG}</a>
+            <a href="https://wa.me/923102831367?text=Hi%2C+I%27m+interested+in+the+${encodeURIComponent(car.year+' '+car.name+' '+car.variant)}" target="_blank" class="cact wa" title="WhatsApp" onclick="event.stopPropagation()">${WA_SVG}</a>
+          </div>
+        </div>
+      </div>`;
+    el.addEventListener('click',()=>lbOpen(car));
+    g.appendChild(el);
+  });
+}
+
+let activeF='all', srchV='';
+function applyF(){
+  document.querySelectorAll('.card').forEach(c=>{
+    const mF = activeF==='all'||c.dataset.type===activeF||c.dataset.status===activeF;
+    const mS = c.dataset.q.includes(srchV);
+    c.classList.toggle('hidden',!(mF&&mS));
+  });
+}
+document.getElementById('fbtns').addEventListener('click',e=>{
+  const b=e.target.closest('.fb'); if(!b) return;
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); activeF=b.dataset.f; applyF();
+});
+document.getElementById('srchInput').addEventListener('input',e=>{srchV=e.target.value.toLowerCase().trim();applyF();});
+
+renderCards(CARS);
+
+// LIGHTBOX
+let lbCar=null,lbI=0;
+function lbOpen(car){
+  lbCar=car; lbI=0;
+  document.getElementById('lbTitle').textContent=car.name+' '+car.variant;
+  document.getElementById('lbMeta').textContent=car.year+' · '+car.type[0].toUpperCase()+car.type.slice(1)+' · '+car.color;
+  document.getElementById('lbPrice').textContent=car.price;
+  document.getElementById('lbWa').href=`https://wa.me/923102831367?text=Hi%2C+I%27m+interested+in+the+${encodeURIComponent(car.year+' '+car.name+' '+car.variant)}`;
+  const specs=[['Year',car.year],['Fuel',car.fuel],['Mileage',car.mileage],['Gearbox',car.transmission],['Colour',car.color],['Status',car.status[0].toUpperCase()+car.status.slice(1)]];
+  document.getElementById('lbSpecs').innerHTML=specs.map(([k,v])=>`<div class="lb-si"><span class="lb-sk">${k}</span><span class="lb-sv">${v}</span></div>`).join('');
+  const thumbEl = document.getElementById('lbThumbs');
+  thumbEl.innerHTML = car.images.map((img,i)=>`<img class="lb-thumb${i===0?' on':''}" src="${img}" data-i="${i}" loading="lazy">`).join('');
+  thumbEl.onclick = e=>{ const t=e.target.closest('.lb-thumb'); if(t) lbSet(+t.dataset.i); };
+  lbSet(0);
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function lbSet(i){
+  lbI=i;
+  document.getElementById('lbImg').src=lbCar.images[i];
+  document.getElementById('lbCnt').textContent=(i+1)+' / '+lbCar.images.length;
+  document.querySelectorAll('.lb-thumb').forEach((t,j)=>t.classList.toggle('on',j===i));
+}
+function lbStep(d){ lbSet((lbI+d+lbCar.images.length)%lbCar.images.length); }
+function lbClose(){ document.getElementById('lb').classList.remove('open'); document.body.style.overflow=''; }
+document.getElementById('lb').addEventListener('click',e=>{ if(e.target===document.getElementById('lb')) lbClose(); });
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open')) return;
+  if(e.key==='ArrowLeft') lbStep(-1);
+  if(e.key==='ArrowRight') lbStep(1);
+  if(e.key==='Escape') lbClose();
+});
+
+// FIX: hero grid responsive
+function fixHeroGrid(){
+  const hg = document.querySelector('.hero-grid');
+  if(!hg) return;
+  if(window.innerWidth<=1100){ hg.style.gridTemplateColumns='1fr'; hg.style.minHeight='auto'; }
+  else{ hg.style.gridTemplateColumns='1fr 1fr'; hg.style.minHeight='calc(100svh - 130px)'; }
+}
+window.addEventListener('resize',fixHeroGrid);
+fixHeroGrid();
+</script>
+</body>
+</html>
